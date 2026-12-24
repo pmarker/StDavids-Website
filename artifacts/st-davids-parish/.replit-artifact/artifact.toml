@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "StDavidsParish"
+description = "A welcoming, modern parish website that helps visitors find worship times, parish life, resources, and ways to connect with Saint David Roman Catholic Church."
+version = "1.0.0"
+id = "artifacts/st-davids-parish"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25294
+
+[services.development]
+run = "pnpm --filter @workspace/st-davids-parish run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/st-davids-parish", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/st-davids-parish/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25294"
+BASE_PATH = "/"
