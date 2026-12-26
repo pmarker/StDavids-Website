@@ -33,7 +33,6 @@ const infoPages: Record<string, InfoPageContent> = {
     title: 'All are welcome at Saint David.',
     intro: 'Saint David welcomes Catholics moving into the Willow Grove area to its parish community.',
     sections: [
-      { heading: 'Your first step', body: ['Call the rectory at 215-657-0252 to make an appointment to register.', 'The parish information says a Parish Registration form can be downloaded before your appointment.'] },
       { heading: 'Rectory hours', body: ['Monday–Thursday: 9:00 AM–5:00 PM.', 'Friday: 9:00 AM–3:30 PM.', 'The rectory is closed each day from 12:00–1:00 PM for lunch.'] },
     ],
   },
@@ -94,7 +93,6 @@ const infoPages: Record<string, InfoPageContent> = {
     title: 'Find a parish home.',
     intro: 'Saint David welcomes Catholics moving into the Willow Grove, Pennsylvania area.',
     sections: [
-      { heading: 'Register with the parish', body: ['Call the rectory at 215-657-0252 to make an appointment to register.', 'The parish information notes that a Parish Registration form can be downloaded in advance of the appointment.'] },
       { heading: 'Rectory hours', body: ['Monday–Thursday: 9:00 AM–5:00 PM. Friday: 9:00 AM–3:30 PM. Closed daily from 12:00–1:00 PM.'] },
     ],
   },
@@ -260,15 +258,19 @@ function ResiLivestream() {
   }, []);
 
   return (
-    <div className="livestream-frame" aria-label="Saint David live video player">
+    <div className="livestream-frame" id="livestream-player" aria-label="Saint David live video player">
       <div id="resi-video-player" data-embed-id={resiEmbedId} />
     </div>
   );
 }
 
+function getInfoPageHref(slug: string) {
+  return slug === 'livestream' ? '/info/livestream#livestream-player' : `/info/${slug}`;
+}
+
 function PageLink({ slug, label, className = 'text-link', id }: { slug: string; label: string; className?: string; id?: string }) {
   return (
-    <Link className={className} href={`/info/${slug}`} data-testid={id}>
+    <Link className={className} href={getInfoPageHref(slug)} data-testid={id}>
       {label}<ArrowRight size={15} aria-hidden="true" />
     </Link>
   );
@@ -359,7 +361,7 @@ function ParishHome() {
             </div>
             <div className="pathway-grid">
               {pathways.map(({ slug, title, body, icon: Icon }, index) => (
-                <Link className="pathway" href={`/info/${slug}`} key={title} data-testid={`link-pathway-${index}`}>
+                <Link className="pathway" href={getInfoPageHref(slug)} key={title} data-testid={`link-pathway-${index}`}>
                   <Icon className="pathway-icon" strokeWidth={1.5} aria-hidden="true" />
                   <h3>{title}</h3>
                   <p>{body}</p>
@@ -505,6 +507,14 @@ function InfoPage({ slug }: { slug: string }) {
   useEffect(() => {
     document.title = page ? `${page.title} | Saint David Parish` : 'Page not found | Saint David Parish';
   }, [page]);
+
+  useEffect(() => {
+    if (slug !== 'livestream' || window.location.hash !== '#livestream-player') return;
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById('livestream-player')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [slug]);
 
   if (!page) return <NotFound />;
 
