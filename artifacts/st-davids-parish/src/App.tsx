@@ -316,7 +316,6 @@ function ParishHome() {
           <div className="nav-links">
             <a href="#welcome" data-testid="link-nav-welcome">Welcome</a>
             <a href="#worship" data-testid="link-nav-worship">Worship</a>
-            <a href="#pathways" data-testid="link-nav-parish-life">Parish life</a>
             <a href="#contact" data-testid="link-nav-contact">Contact</a>
           </div>
           <PageLink slug="visit" label="Plan a visit" className="nav-cta" id="link-nav-visit" />
@@ -327,7 +326,6 @@ function ParishHome() {
             <div className="mobile-menu">
               <a href="#welcome" onClick={closeMenu}>Welcome</a>
               <a href="#worship" onClick={closeMenu}>Worship</a>
-              <a href="#pathways" onClick={closeMenu}>Parish life</a>
               <a href="#contact" onClick={closeMenu}>Contact</a>
               <Link href="/info/visit" onClick={closeMenu}>Plan a visit <ArrowRight size={14} /></Link>
             </div>
