@@ -214,6 +214,19 @@ button { font: inherit; }
 .info-contact p { margin: 0; color: rgba(248,245,236,.72); font-size: 12px; line-height: 1.7; }
 .info-contact .button { flex-shrink: 0; }
 .info-home-link { margin-top: 30px; }
+.info-external-action { margin-top: 28px; }
+.livestream-section,.events-calendar { margin-top: 42px; padding: 34px; background: #ede9dd; border-top: 2px solid #8d493d; }
+.livestream-heading { max-width: 650px; margin: 0 auto 24px; text-align: center; }
+.livestream-heading h2,.events-calendar-heading h2 { margin: 9px 0 10px; color: #244437; font: 500 clamp(28px,4vw,38px)/1.15 var(--app-font-serif); }
+.livestream-heading p { margin: 0; color: #66736a; font-size: 13px; line-height: 1.75; }
+.livestream-frame { width: 100%; max-width: 860px; aspect-ratio: 16 / 9; margin: 0 auto; overflow: hidden; background: #17231d; }
+.livestream-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.livestream-fallback { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 18px; color: #8d493d; font-size: 12px; font-weight: 700; }
+.events-calendar-heading { display: flex; align-items: center; gap: 14px; color: #8d493d; }
+.events-calendar-heading h2 { margin-bottom: 0; }
+.events-calendar-empty { min-height: 150px; margin-top: 24px; padding: 28px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; border: 1px dashed #c7bfae; background: rgba(248,245,236,.58); }
+.events-calendar-empty p { max-width: 520px; margin: 0 0 8px; color: #526258; font: 500 19px/1.5 var(--app-font-serif); }
+.events-calendar-empty span { color: #7b8179; font-size: 11px; }
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 940px) {
  .nav-links { gap: 14px; font-size: 12px; }
@@ -249,6 +262,8 @@ button { font: inherit; }
   .info-heading h1 { font-size: clamp(40px, 11vw, 58px); }
   .info-heading > p { font-size: 14px; }
   .info-contact { align-items: flex-start; flex-direction: column; padding: 25px 22px; }
+ .livestream-section,.events-calendar { padding: 24px 18px; }
+ .events-calendar-empty { padding: 22px 16px; }
  .welcome-grid,.sacrament-layout,.schedule-layout,.contact-grid { grid-template-columns: 1fr; gap: 36px; }
  .welcome-art { min-height: 330px; }
  .welcome-grid { gap: 35px; }

@@ -121,7 +121,7 @@ const infoPages: Record<string, InfoPageContent> = {
     title: 'Parish updates in your inbox.',
     intro: 'Saint David sends parish updates and a weekly newsletter through FlockNote.',
     sections: [
-      { heading: 'Sign up for updates', body: ['Visit stdavidrcc.flocknote.com to sign up.', 'You can also text STDAVIDWG to 84576.'] },
+      { heading: 'Sign up for updates', body: ['Open the Saint David FlockNote newsletter to receive parish updates.', 'You can also text STDAVIDWG to 84576.'] },
     ],
   },
   baptism: {
@@ -133,6 +133,27 @@ const infoPages: Record<string, InfoPageContent> = {
     ],
   },
 };
+
+const flocknoteUrl = 'https://stdavidrcc.flocknote.com/note/40058625';
+const givingUrl = 'https://www.parishgiving.org/index?e=43B0EBEC70F6838FBEEE99C6AB77EBD465DA73D4E337484C';
+const resiEmbedId = '38c1ae47-cb5f-497c-a299-4026cef72d25';
+
+function ResiLivestream() {
+  useEffect(() => {
+    const script = document.createElement('script');
+    script.src = 'https://control.resi.io/webplayer/loader.min.js';
+    script.type = 'application/javascript';
+    script.async = true;
+    document.body.appendChild(script);
+    return () => script.remove();
+  }, []);
+
+  return (
+    <div className="livestream-frame" aria-label="Saint David live video player">
+      <div id="resi-video-player" data-embed-id={resiEmbedId} />
+    </div>
+  );
+}
 
 function PageLink({ slug, label, className = 'text-link', id }: { slug: string; label: string; className?: string; id?: string }) {
   return (
@@ -364,6 +385,11 @@ function ParishHome() {
 
 function InfoPage({ slug }: { slug: string }) {
   const page = infoPages[slug];
+  const externalAction = slug === 'newsletter'
+    ? { href: flocknoteUrl, label: 'Open FlockNote' }
+    : slug === 'giving'
+      ? { href: givingUrl, label: 'Make a parish donation' }
+      : null;
 
   useEffect(() => {
     document.title = page ? `${page.title} | Saint David Parish` : 'Page not found | Saint David Parish';
@@ -411,6 +437,41 @@ function InfoPage({ slug }: { slug: string }) {
               </section>
             ))}
           </div>
+          {slug === 'livestream' && (
+            <section className="livestream-section" aria-labelledby="livestream-title">
+              <div className="livestream-heading">
+                <div className="section-label">Sunday Mass</div>
+                <h2 id="livestream-title">Watch Saint David live.</h2>
+                <p>The parish’s live video player appears here when the stream is available. Weekend recordings are also available.</p>
+              </div>
+              <ResiLivestream />
+              <a className="livestream-fallback" href="https://stdavidparish.org/st-david-livestream/" target="_blank" rel="noreferrer">
+                Open the livestream page <ArrowRight size={15} aria-hidden="true" />
+              </a>
+            </section>
+          )}
+          {slug === 'events' && (
+            <section className="events-calendar" aria-labelledby="events-calendar-title">
+              <div className="events-calendar-heading">
+                <CalendarDays size={22} aria-hidden="true" />
+                <div>
+                  <div className="section-label">Plan ahead</div>
+                  <h2 id="events-calendar-title">Upcoming parish events</h2>
+                </div>
+              </div>
+              <div className="events-calendar-empty">
+                <p>The parish calendar will appear here with upcoming event dates and times.</p>
+                <span>Calendar link needed to show current events.</span>
+              </div>
+            </section>
+          )}
+          {externalAction && (
+            <div className="info-external-action">
+              <a className="button button-primary" href={externalAction.href} target="_blank" rel="noopener noreferrer">
+                {externalAction.label} <ArrowRight size={15} aria-hidden="true" />
+              </a>
+            </div>
+          )}
           <div className="info-contact">
             <div>
               <span>Questions?</span>
