@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type MouseEvent } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, Cross, HandCoins, HeartHandshake, Menu, Phone, PlayCircle, UserRoundPlus, UsersRound, X } from 'lucide-react';
 import { ErrorBoundary } from '@/components/error-boundary';
@@ -285,6 +285,13 @@ function scrollToPageAnchor(id: string) {
   root.style.scrollBehavior = previousScrollBehavior;
 }
 
+function handleSectionAnchor(event: MouseEvent<HTMLAnchorElement>, id: string) {
+  event.preventDefault();
+  const hash = `#${id}`;
+  if (window.location.hash !== hash) window.history.pushState({}, '', hash);
+  scrollToPageAnchor(id);
+}
+
 function ParishHome() {
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
@@ -315,7 +322,7 @@ function ParishHome() {
           </a>
           <div className="nav-links">
             <a href="#welcome" data-testid="link-nav-welcome">Welcome</a>
-            <a href="#worship" data-testid="link-nav-worship">Worship</a>
+            <a href="#worship" onClick={(event) => handleSectionAnchor(event, 'worship')} data-testid="link-nav-worship">Worship</a>
             <a href="#contact" data-testid="link-nav-contact">Contact</a>
           </div>
           <PageLink slug="visit" label="Plan a visit" className="nav-cta" id="link-nav-visit" />
@@ -325,7 +332,7 @@ function ParishHome() {
           {menuOpen && (
             <div className="mobile-menu">
               <a href="#welcome" onClick={closeMenu}>Welcome</a>
-              <a href="#worship" onClick={closeMenu}>Worship</a>
+              <a href="#worship" onClick={(event) => { handleSectionAnchor(event, 'worship'); closeMenu(); }}>Worship</a>
               <a href="#contact" onClick={closeMenu}>Contact</a>
               <Link href="/info/visit" onClick={closeMenu}>Plan a visit <ArrowRight size={14} /></Link>
             </div>
