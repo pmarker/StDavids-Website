@@ -323,7 +323,7 @@ function ParishHome() {
           <div className="nav-links">
             <a href="#welcome" data-testid="link-nav-welcome">Welcome</a>
             <a href="#worship" onClick={(event) => handleSectionAnchor(event, 'worship')} data-testid="link-nav-worship">Worship</a>
-            <a href="#contact" data-testid="link-nav-contact">Contact</a>
+            <a href="#contact" onClick={(event) => handleSectionAnchor(event, 'contact')} data-testid="link-nav-contact">Contact</a>
           </div>
           <PageLink slug="visit" label="Plan a visit" className="nav-cta" id="link-nav-visit" />
           <button className="menu-toggle" type="button" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)} data-testid="button-mobile-menu">
@@ -333,7 +333,7 @@ function ParishHome() {
             <div className="mobile-menu">
               <a href="#welcome" onClick={closeMenu}>Welcome</a>
               <a href="#worship" onClick={(event) => { handleSectionAnchor(event, 'worship'); closeMenu(); }}>Worship</a>
-              <a href="#contact" onClick={closeMenu}>Contact</a>
+              <a href="#contact" onClick={(event) => { handleSectionAnchor(event, 'contact'); closeMenu(); }}>Contact</a>
               <Link href="/info/visit" onClick={closeMenu}>Plan a visit <ArrowRight size={14} /></Link>
             </div>
           )}
@@ -473,10 +473,10 @@ function ParishHome() {
           </div>
         </section>
 
-        <section className="section contact" id="contact">
+        <section className="section contact">
           <div className="section-inner contact-grid">
             <div>
-              <div className="section-label">We are here for you</div>
+              <div className="section-label" id="contact">We are here for you</div>
               <h2>Let’s connect.</h2>
               <p className="section-intro">Questions about the parish, sacraments, or getting involved? The rectory is a good place to start.</p>
               <div className="contact-details">
