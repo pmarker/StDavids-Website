@@ -51,7 +51,7 @@ const infoPages: Record<string, InfoPageContent> = {
     title: 'Gather, grow, and serve.',
     intro: 'The parish shares faith formation opportunities, social events, and service projects as part of parish life.',
     sections: [
-      { heading: 'Pancake Breakfast', body: ['The parish invites volunteers to help with the Pancake Breakfast. Call the rectory at 215-657-0252 to volunteer.'] },
+      { heading: 'Pancake Breakfast', body: ['The Pancake Breakfast listed on the parish website has already passed. Call the rectory at 215-657-0252 to ask about future breakfasts.'] },
       { heading: 'Upcoming opportunities', body: ['For current event dates and details about faith formation, social events, or service projects, call the rectory at 215-657-0252.'] },
     ],
   },
@@ -69,7 +69,7 @@ const infoPages: Record<string, InfoPageContent> = {
     intro: 'Saint David’s parish community includes service projects and opportunities to take part in parish life.',
     sections: [
       { heading: 'Find a way to participate', body: ['For current service opportunities and details about getting involved, call the rectory at 215-657-0252.'] },
-      { heading: 'Volunteer', body: ['The parish is seeking volunteers for the Pancake Breakfast. Call the rectory at 215-657-0252.'] },
+      { heading: 'Volunteer', body: ['Call the rectory at 215-657-0252 to ask about current volunteer opportunities.'] },
     ],
   },
   livestream: {
@@ -137,6 +137,117 @@ const infoPages: Record<string, InfoPageContent> = {
 const flocknoteUrl = 'https://stdavidrcc.flocknote.com/note/40058625';
 const givingUrl = 'https://www.parishgiving.org/index?e=43B0EBEC70F6838FBEEE99C6AB77EBD465DA73D4E337484C';
 const resiEmbedId = '38c1ae47-cb5f-497c-a299-4026cef72d25';
+const parishTimeZone = 'America/New_York';
+
+type UpcomingParishDay = {
+  key: string;
+  dateLabel: string;
+  events: { time: string; name: string }[];
+};
+
+function getZonedDateParts(date: Date) {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: parishTimeZone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(date);
+  const values = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+  return {
+    year: Number(values.year),
+    month: Number(values.month),
+    day: Number(values.day),
+    hour: Number(values.hour),
+    minute: Number(values.minute),
+  };
+}
+
+function makeParishDateTime(dateOnly: Date, hour: number, minute: number) {
+  const desiredUtc = Date.UTC(dateOnly.getUTCFullYear(), dateOnly.getUTCMonth(), dateOnly.getUTCDate(), hour, minute);
+  let result = new Date(desiredUtc);
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    const observed = getZonedDateParts(result);
+    const observedUtc = Date.UTC(observed.year, observed.month - 1, observed.day, observed.hour, observed.minute);
+    result = new Date(desiredUtc - (observedUtc - result.getTime()));
+  }
+  return result;
+}
+
+function getEasterSunday(year: number) {
+  const a = year % 19;
+  const b = Math.floor(year / 100);
+  const c = year % 100;
+  const d = Math.floor(b / 4);
+  const e = b % 4;
+  const f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4);
+  const k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31);
+  const day = ((h + l - 7 * m + 114) % 31) + 1;
+  return new Date(Date.UTC(year, month - 1, day));
+}
+
+function getUpcomingParishDays() {
+  const now = new Date();
+  const todayParts = getZonedDateParts(now);
+  const today = new Date(Date.UTC(todayParts.year, todayParts.month - 1, todayParts.day));
+  const dateFormatter = new Intl.DateTimeFormat('en-US', { timeZone: parishTimeZone, weekday: 'long', month: 'long', day: 'numeric' });
+  const timeFormatter = new Intl.DateTimeFormat('en-US', { timeZone: parishTimeZone, hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+  const days: UpcomingParishDay[] = [];
+
+  for (let offset = 0; offset < 14; offset += 1) {
+    const date = new Date(today);
+    date.setUTCDate(today.getUTCDate() + offset);
+    const weekday = date.getUTCDay();
+    const schedule: { hour: number; minute: number; name: string }[] = [];
+    const month = date.getUTCMonth();
+    const dayOfMonth = date.getUTCDate();
+    const summerWeekdayMass = (month === 5 && dayOfMonth >= 8) || (month > 5 && month < 8) || (month === 8 && dayOfMonth <= 7);
+
+    if (weekday >= 1 && weekday <= 5) {
+      schedule.push({ hour: summerWeekdayMass ? 8 : 6, minute: summerWeekdayMass ? 0 : 30, name: 'Daily Mass' });
+    } else if (weekday === 6) {
+      schedule.push({ hour: 8, minute: 0, name: 'Daily Mass' });
+      const easter = getEasterSunday(date.getUTCFullYear());
+      const holySaturday = new Date(easter);
+      holySaturday.setUTCDate(holySaturday.getUTCDate() - 1);
+      if (date.getTime() !== holySaturday.getTime()) {
+        schedule.push({ hour: 8, minute: 30, name: 'Confession until 9:30 AM' });
+      }
+      schedule.push({ hour: 16, minute: 0, name: 'Saturday Vigil Mass' });
+    } else {
+      schedule.push(
+        { hour: 7, minute: 0, name: 'Sunday Mass' },
+        { hour: 9, minute: 0, name: 'Sunday Mass' },
+        { hour: 11, minute: 0, name: 'Sunday Mass' },
+      );
+    }
+
+    const upcomingEvents = schedule
+      .map((event) => ({ ...event, startsAt: makeParishDateTime(date, event.hour, event.minute) }))
+      .filter((event) => event.startsAt.getTime() >= now.getTime())
+      .sort((a, b) => a.startsAt.getTime() - b.startsAt.getTime())
+      .map((event) => ({ time: timeFormatter.format(event.startsAt), name: event.name }));
+
+    if (upcomingEvents.length > 0) {
+      const dateForDisplay = new Date(date);
+      dateForDisplay.setUTCHours(12);
+      days.push({
+        key: `${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, '0')}-${String(date.getUTCDate()).padStart(2, '0')}`,
+        dateLabel: dateFormatter.format(dateForDisplay),
+        events: upcomingEvents,
+      });
+    }
+  }
+  return days;
+}
 
 function ResiLivestream() {
   useEffect(() => {
@@ -459,9 +570,21 @@ function InfoPage({ slug }: { slug: string }) {
                   <h2 id="events-calendar-title">Upcoming parish events</h2>
                 </div>
               </div>
-              <div className="events-calendar-empty">
-                <p>The parish calendar will appear here with upcoming event dates and times.</p>
-                <span>Calendar link needed to show current events.</span>
+              <p className="events-calendar-note">Regular Mass and Confession times for the next two weeks. All times are Eastern Time in Willow Grove; holiday schedules may differ.</p>
+              <div className="events-calendar-list">
+                {getUpcomingParishDays().map((day) => (
+                  <article className="events-day" key={day.key}>
+                    <h3>{day.dateLabel}</h3>
+                    <ul>
+                      {day.events.map((event, index) => (
+                        <li key={`${event.name}-${event.time}-${index}`}>
+                          <time>{event.time}</time>
+                          <span>{event.name}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
               </div>
             </section>
           )}
