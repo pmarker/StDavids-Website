@@ -417,9 +417,9 @@ function ParishHome() {
           </div>
         </section>
 
-        <section className="section schedule" id="worship">
+        <section className="section schedule">
           <div className="section-inner">
-            <div className="section-head">
+            <div className="section-head" id="worship">
               <div className="section-label">Gather in prayer</div>
               <h2>Worship at Saint David.</h2>
               <p className="section-intro">Come celebrate the Eucharist, spend time in quiet prayer, or receive the Sacrament of Reconciliation.</p>
