@@ -14,7 +14,7 @@ const pathways = [
   { slug: 'formation', title: 'Faith formation', body: 'Grow in faith at every age and every stage of the journey.', icon: BookOpen },
   { slug: 'ministries', title: 'Ministries & service', body: 'Put your gifts to work in service of neighbors and community.', icon: HeartHandshake },
   { slug: 'livestream', title: 'Watch the livestream', body: 'Find the parish’s weekend Mass livestream and recording information.', icon: PlayCircle },
-  { slug: 'giving', title: 'Maintenance Campaign', body: 'Read the parish’s information about its Maintenance Campaign.', icon: HandCoins },
+  { slug: 'giving', title: 'Maintenance Campaign', body: 'Support parish maintenance through online giving.', icon: HandCoins },
   { slug: 'newcomers', title: 'Register as a newcomer', body: 'Learn how Catholics moving to Willow Grove can register.', icon: UserRoundPlus },
   { slug: 'families', title: 'Children & families', body: 'Find the parish’s information about faith formation and sacramental preparation.', icon: UsersRound },
   { slug: 'parish-life', title: 'Parish life', body: 'Explore the ways the parish gathers, learns, and serves.', icon: Church },
@@ -276,9 +276,29 @@ function PageLink({ slug, label, className = 'text-link', id }: { slug: string; 
   );
 }
 
+function scrollToPageAnchor(id: string) {
+  const target = document.getElementById(id);
+  if (!target) return;
+  const root = document.documentElement;
+  const previousScrollBehavior = root.style.scrollBehavior;
+  root.style.scrollBehavior = 'auto';
+  target.scrollIntoView({ behavior: 'auto', block: 'start' });
+  root.style.scrollBehavior = previousScrollBehavior;
+}
+
 function ParishHome() {
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
+
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (!hash) return;
+    const targetId = decodeURIComponent(hash.slice(1));
+    const frame = window.requestAnimationFrame(() => {
+      scrollToPageAnchor(targetId);
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
 
   return (
     <div className="site-shell">
@@ -360,14 +380,19 @@ function ParishHome() {
               <p className="section-intro">There are many ways to belong, grow, and give. Explore what is happening at Saint David and find the next step that feels right for you.</p>
             </div>
             <div className="pathway-grid">
-              {pathways.map(({ slug, title, body, icon: Icon }, index) => (
-                <Link className="pathway" href={getInfoPageHref(slug)} key={title} data-testid={`link-pathway-${index}`}>
-                  <Icon className="pathway-icon" strokeWidth={1.5} aria-hidden="true" />
-                  <h3>{title}</h3>
-                  <p>{body}</p>
-                  <span className="pathway-arrow"><ArrowRight size={17} aria-hidden="true" /></span>
-                </Link>
-              ))}
+              {pathways.map(({ slug, title, body, icon: Icon }, index) => {
+                const cardContent = (
+                  <>
+                    <Icon className="pathway-icon" strokeWidth={1.5} aria-hidden="true" />
+                    <h3>{title}</h3>
+                    <p>{body}</p>
+                    <span className="pathway-arrow"><ArrowRight size={17} aria-hidden="true" /></span>
+                  </>
+                );
+                return slug === 'giving'
+                  ? <a className="pathway" href={givingUrl} target="_blank" rel="noopener noreferrer" key={title} data-testid={`link-pathway-${index}`}>{cardContent}</a>
+                  : <Link className="pathway" href={getInfoPageHref(slug)} key={title} data-testid={`link-pathway-${index}`}>{cardContent}</Link>;
+              })}
             </div>
           </div>
         </section>
@@ -485,8 +510,10 @@ function ParishHome() {
               <p>A community of faith, worship, and service.<br />All are welcome.</p>
             </div>
             <div className="footer-links">
-              <a href="#worship">Mass times</a><a href="#pathways">Parish life</a><a href="#contact">Contact</a>
-              <Link href="/info/parish-life" data-testid="link-footer-website">Parish life <ArrowRight size={12} /></Link>
+              <a href="#worship">Mass times</a>
+              <a href="#pathways">Parish life</a>
+              <a href={flocknoteUrl} target="_blank" rel="noopener noreferrer">FlockNote</a>
+              <a href="#contact">Contact</a>
             </div>
           </div>
           <div className="footer-bottom"><span>Saint David Roman Catholic Church · Willow Grove, PA</span><a href="tel:+12156570252">Rectory 215-657-0252</a></div>
@@ -511,7 +538,7 @@ function InfoPage({ slug }: { slug: string }) {
   useEffect(() => {
     if (slug !== 'livestream' || window.location.hash !== '#livestream-player') return;
     const frame = window.requestAnimationFrame(() => {
-      document.getElementById('livestream-player')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      scrollToPageAnchor('livestream-player');
     });
     return () => window.cancelAnimationFrame(frame);
   }, [slug]);
@@ -629,8 +656,8 @@ function InfoPage({ slug }: { slug: string }) {
             </div>
             <div className="footer-links">
               <Link href="/#worship">Mass times</Link>
-              <Link href="/info/events">Parish events</Link>
-              <Link href="/info/newsletter">FlockNote</Link>
+              <Link href="/#pathways">Parish life</Link>
+              <a href={flocknoteUrl} target="_blank" rel="noopener noreferrer">FlockNote</a>
               <Link href="/#contact">Contact</Link>
             </div>
           </div>

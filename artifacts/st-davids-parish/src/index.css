@@ -108,6 +108,7 @@ button { font: inherit; }
 .ribbon-item strong { font: 500 20px var(--app-font-serif); color: #244437; }
 .ribbon-item span { color: #68756b; font-size: 11px; }
 .section { padding: 108px 30px; }
+#worship,#pathways,#contact { scroll-margin-top: 100px; }
 .section-inner { max-width: 1180px; margin: auto; }
 .section-head { max-width: 650px; margin-bottom: 48px; }
 .section-label { color: #8d493d; font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
