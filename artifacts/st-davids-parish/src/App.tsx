@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, Church, Cross, HandCoins, HeartHandshake, Menu, Phone, PlayCircle, UserRoundPlus, UsersRound, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, Cross, HandCoins, HeartHandshake, Menu, Phone, PlayCircle, UserRoundPlus, UsersRound, X } from 'lucide-react';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
@@ -17,7 +17,6 @@ const pathways = [
   { slug: 'giving', title: 'Maintenance Campaign', body: 'Support parish maintenance through online giving.', icon: HandCoins },
   { slug: 'newcomers', title: 'Register as a newcomer', body: 'Learn how Catholics moving to Willow Grove can register.', icon: UserRoundPlus },
   { slug: 'families', title: 'Children & families', body: 'Find the parish’s information about faith formation and sacramental preparation.', icon: UsersRound },
-  { slug: 'parish-life', title: 'Parish life', body: 'Explore the ways the parish gathers, learns, and serves.', icon: Church },
 ];
 
 type InfoPageContent = {
