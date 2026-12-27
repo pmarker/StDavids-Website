@@ -71,7 +71,7 @@ button { font: inherit; }
 .topline a { opacity: .9; transition: opacity .2s; }
 .topline a:hover { opacity: .65; }
 .nav-wrap { position: sticky; top: 0; z-index: 20; background: rgba(249,247,239,.94); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(67,75,61,.12); }
-.nav { max-width: 1240px; min-height: 82px; padding: 0 30px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.nav { position: relative; max-width: 1240px; min-height: 82px; padding: 0 30px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { display: flex; align-items: center; gap: 12px; min-width: 250px; }
 .brand-mark { width: 42px; height: 42px; display: grid; place-items: center; background: #244437; color: #f2e7c9; border-radius: 50%; }
 .brand-name { font-family: var(--app-font-serif); font-size: 18px; letter-spacing: -.02em; line-height: 1.05; }
@@ -217,6 +217,10 @@ button { font: inherit; }
 .info-contact p { margin: 0; color: rgba(248,245,236,.72); font-size: 12px; line-height: 1.7; }
 .info-contact .button { flex-shrink: 0; }
 .info-home-link { margin-top: 30px; }
+.info-sources { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 24px; color: #68756b; font-size: 12px; }
+.info-sources > span { font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.info-sources a { display: inline-flex; align-items: center; gap: 7px; color: #8d493d; font-weight: 700; }
+.info-sources a:hover { color: #6f372f; }
 .info-external-action { margin-top: 28px; }
 .livestream-section,.events-calendar { margin-top: 42px; padding: 34px; background: #ede9dd; border-top: 2px solid #8d493d; }
 .livestream-heading { max-width: 650px; margin: 0 auto 24px; text-align: center; }
@@ -241,6 +245,13 @@ button { font: inherit; }
  .nav-cta { padding: 0 14px; }
  .welcome-grid,.sacrament-layout { gap: 45px; }
  .pathway-grid { grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width: 1100px) {
+ .nav-links,.nav-cta { display: none; }
+ .menu-toggle { display: block; }
+ .mobile-menu { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; padding: 10px 22px 20px; background: #f8f5ec; border-bottom: 1px solid #ded8c9; box-shadow: var(--shadow-sm); }
+ .mobile-menu a { padding: 13px 0; border-bottom: 1px solid #e6e0d3; color: #244437; font-size: 13px; }
+ .mobile-menu a:last-child { border: 0; color: #8d493d; font-weight: 700; }
 }
 @media (max-width: 720px) {
  .topline-inner { padding: 9px 18px; font-size: 9px; }

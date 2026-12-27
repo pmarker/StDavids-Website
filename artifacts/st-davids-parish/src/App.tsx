@@ -24,7 +24,14 @@ type InfoPageContent = {
   title: string;
   intro: string;
   sections: { heading: string; body: string[] }[];
+  sources?: { label: string; href: string }[];
 };
+
+const faithResourceTabs = [
+  { slug: 'defending-your-faith', label: 'Defending Your Faith' },
+  { slug: 'st-michael-protect-us', label: 'St. Michael Protect Us' },
+  { slug: 'armor-of-god', label: 'Armor of God' },
+];
 
 const infoPages: Record<string, InfoPageContent> = {
   visit: {
@@ -128,6 +135,123 @@ const infoPages: Record<string, InfoPageContent> = {
     sections: [
       { heading: 'Ask about preparation', body: ['For information about Baptism and sacramental preparation, call the rectory at 215-657-0252.'] },
     ],
+  },
+  'defending-your-faith': {
+    eyebrow: 'Faith resources',
+    title: 'Defending Your Faith',
+    intro: 'Thoughts on common questions about Scripture, Jesus, suffering, and Christian belief.',
+    sections: [
+      {
+        heading: 'The Reliability of the Bible (Has It Been Corrupted?)',
+        body: [
+          'The Challenge: Critics argue that because the Bible was copied by hand over centuries, it has been altered, corrupted, or edited beyond recognition—like a game of “telephone.”',
+          'The Historical Refutation: The New Testament has the strongest manuscript attestation of any ancient text. There are over 5,800 Greek manuscripts (and over 20,000 total including Latin and other early translations), with the earliest fragments (like the Rylands Papyrus, P52) dating to within roughly 30–50 years of the originals. By comparison, ancient works like Homer’s Iliad or Caesar’s Gallic Wars have far fewer copies separated by hundreds of years. Textual criticism shows that over 99% of textual variants are minor (spelling, word order) and do not affect any core Christian doctrine. For the Old Testament, the discovery of the Dead Sea Scrolls in 1947 pushed the earliest known Hebrew manuscripts back by roughly 1,000 years and confirmed remarkable fidelity in transmission.',
+          'The Biblical Refutation: Jesus affirmed the enduring authority of Scripture (Matthew 5:18), and the authors of the New Testament repeatedly emphasized that they were passing on carefully preserved eyewitness accounts rather than myths (Luke 1:1–4; 2 Peter 1:16).',
+        ],
+      },
+      {
+        heading: 'The Existence of Jesus (Was He a Myth?)',
+        body: [
+          'The Challenge: A fringe theory known as “Christ mythicism” claims Jesus never actually existed as a historical person, arguing he was borrowed from pagan dying-and-rising god myths.',
+          'The Historical Refutation: Virtually all mainstream historians—Christian, Jewish, atheist, and agnostic alike—agree that Jesus of Nazareth was a real historical figure. Non-Christian first- and second-century sources explicitly mention him, including the Jewish historian Josephus (Antiquities), the Roman senator Tacitus (Annals), Pliny the Younger, and the Babylonian Talmud. Furthermore, pagan myths (like Osiris or Mithras) differ radically in plot, timing, and meaning; none feature a real person crucified by a documented Roman governor (Pontius Pilate) in recent living memory.',
+          'The Biblical Refutation: The Gospels are anchored in verifiable geography, rulers, and historical dates (e.g., Luke 3:1–2 naming Tiberius Caesar, Pontius Pilate, Herod, and Caiaphas), inviting contemporary readers to verify the facts.',
+        ],
+      },
+      {
+        heading: 'The Resurrection of Jesus (Did He Really Rise?)',
+        body: [
+          'The Challenge: Skeptics propose alternative theories: the disciples stole the body, Jesus merely fainted on the cross (“swoon theory”), or the disciples experienced grief-induced hallucinations.',
+          'The Historical Refutation: Many scholars use the “minimal facts” approach, relying only on facts accepted by the vast majority of critics:',
+          '1. Jesus died by Roman crucifixion (Roman executioners were experts; the swoon theory is historically rejected). 2. Within days, his followers genuinely believed they saw him alive (explaining why terrified fishermen suddenly risked torture and death—something no one does for a deliberate lie they fabricated). 3. Skeptics like James (Jesus’s brother) and Paul (a fierce persecutor of Christians) converted abruptly after claiming to encounter the risen Jesus. 4. Mass hallucinations do not occur simultaneously across different groups in different locations.',
+          'The Biblical Refutation: Paul recorded an early Christian creed in 1 Corinthians 15:3–8 (dated by scholars to within 3–5 years of the crucifixion) that lists eyewitnesses, explicitly noting that most of the 500 witnesses were still alive if readers wanted to verify the story.',
+        ],
+      },
+      {
+        heading: 'The Problem of Evil and Suffering',
+        body: [
+          'The Challenge: If God is all-powerful and all-good, why does evil, disease, and suffering exist in the world?',
+          'The Historical/Philosophical Refutation: Apologists distinguish between moral evil (caused by human free will) and natural evil (disasters, disease). A world with genuine love and moral choice requires free will—without the ability to choose wrong, love would be coerced rather than real. Historically, Christianity also inspired the creation of the earliest hospitals, orphanages, and charitable institutions specifically because Christians viewed suffering as an enemy to be fought, not ignored.',
+          'The Biblical Refutation: The Bible never denies the reality of suffering (Job; Psalms). Instead, Christianity uniquely teaches that God did not remain distant from pain—he entered into it and endured unjust suffering himself on the cross (Isaiah 53:3–5; Romans 8:18–28), promising a final restoration where evil is defeated (Revelation 21:4).',
+        ],
+      },
+      {
+        heading: 'The Deity of Christ (Did He Claim to Be God?)',
+        body: [
+          'The Challenge: Critics argue Jesus was merely a wise moral teacher and that later church councils (like Nicaea in 325 AD) invented the idea that he was divine.',
+          'The Historical Refutation: Early non-biblical Christian writings long before Nicaea—such as Ignatius of Antioch (c. 110 AD) and Pliny the Younger’s letter to Emperor Trajan (c. 112 AD)—document that Christians worshipped Christ “as to a god” from the very first century.',
+          'The Biblical Refutation: Jesus claimed divine prerogatives in ways his first-century Jewish audience unmistakably understood: he forgave sins on his own authority (Mark 2:5–7), claimed to be the eternal “I AM” (John 8:58), and accepted worship (Matthew 28:17; John 20:28). That is precisely why the religious authorities charged him with blasphemy (Mark 14:61–64).',
+        ],
+      },
+      {
+        heading: 'Old Testament Violence and the “God of the Old Testament”',
+        body: [
+          'The Challenge: Critics accuse the God of the Old Testament of being harsh or genocidal, particularly regarding the conquest of Canaan.',
+          'The Historical Refutation: Ancient Near Eastern scholars note that conquest accounts used hyperbolic wartime rhetoric standard in that era (similar to modern sports teams saying they “annihilated” an opponent). Archaeological and textual evidence shows these campaigns were directed against specific military strongholds and deeply entrenched practices like child sacrifice (common in Canaanite religion), rather than indiscriminate ethnic cleansing.',
+          'The Biblical Refutation: The Bible emphasizes that God waited over 400 years before executing judgment on Canaan because “the sin of the Amorites has not yet reached its full measure” (Genesis 15:16). Furthermore, the Old Testament repeatedly commands Israel to love the foreigner and protect the vulnerable (Leviticus 19:33–34), and God held Israel to the exact same moral standard—sending them into exile when they imitated Canaanite injustice.',
+        ],
+      },
+      {
+        heading: 'Christianity and Science (Are They Incompatible?)',
+        body: [
+          'The Challenge: Critics often frame Christianity as anti-science, pointing to the Galileo affair or creation-vs.-evolution debates.',
+          'The Historical Refutation: Historians of science widely recognize that modern empirical science flourished in Christian Europe specifically because of the Judeo-Christian worldview: a rational Creator implies a rational, orderly universe that can be studied and measured. Pioneers like Isaac Newton, Johannes Kepler, Robert Boyle, Gregor Mendel, and Georges Lemaître (the Catholic priest who first proposed the Big Bang theory) were devout Christians. The Galileo affair was as much about Aristotelian philosophy and personal politics as theology.',
+          'The Biblical Refutation: Scripture presents the physical world as intelligible and declaring God’s handiwork (Psalm 19:1; Romans 1:20). Many early church fathers (such as Augustine) also warned against reading poetic passages in Genesis in an overly rigid, anti-scientific manner.',
+        ],
+      },
+      {
+        heading: 'The Exclusivity of Christ (“All Roads Lead to God”)',
+        body: [
+          'The Challenge: In a pluralistic society, claiming Jesus is the only way to God is often attacked as arrogant, intolerant, or narrow-minded.',
+          'The Historical/Philosophical Refutation: Truth claims by nature are exclusive—if Hinduism teaches reincarnation, Islam denies the crucifixion, and Christianity teaches resurrection, they cannot all be simultaneously true on those points. Exclusivity of truth does not equal intolerance of people; historically, Jesus broke social, ethnic, and religious barriers by extending dignity to Samaritans, Romans, women, and outcasts.',
+          'The Biblical Refutation: Jesus made an exclusive claim (John 14:6), yet the invitation itself is universally inclusive—open to anyone of any nation, background, or status who seeks grace (John 3:16; Galatians 3:28).',
+        ],
+      },
+      {
+        heading: 'Alleged Biblical Contradictions',
+        body: [
+          'The Challenge: Skeptics point to apparent discrepancies between the four Gospels (e.g., the number of angels at the tomb, the order of events, or different wording in Jesus’s sayings) as proof the Bible is unreliable.',
+          'The Historical Refutation: In legal and historical analysis, independent eyewitness accounts that vary in minor details while agreeing on the core event are actually stronger evidence of authenticity than word-for-word identical accounts, which would indicate collusion. Ancient historians also arranged events topically rather than strictly chronologically, and writers paraphrased speeches rather than using modern quotation marks.',
+          'The Biblical Refutation: When harmonizing passages, differences often reflect complementary perspectives—one Gospel mentions the specific angel who spoke, while another mentions both angels present (Matthew 28:2; Luke 24:4).',
+        ],
+      },
+      {
+        heading: 'Hypocrisy of Christians and Church History',
+        body: [
+          'The Challenge: Critics point to the Crusades, the Inquisition, colonialism, and modern church scandals as evidence that Christianity is harmful or false.',
+          'The Historical Refutation: A philosophy or truth claim cannot be invalidated by people who fail to follow it. While Christians have undeniably committed grave wrongs—wrongs that deserve honest repentance—the same historical lens shows Christianity’s foundational role in ending gladiatorial games, promoting universal human rights, driving the abolitionist movement (e.g., William Wilberforce), founding major universities, and leading modern global humanitarian aid.',
+          'The Biblical Refutation: Jesus himself was the fiercest critic of religious hypocrisy (Matthew 23), warning that many who claim his name will act contrary to his teachings (Matthew 7:21–23). When Christians act corruptly, they are disobeying Christ, not following him.',
+        ],
+      },
+    ],
+  },
+  'st-michael-protect-us': {
+    eyebrow: 'A prayer for protection',
+    title: 'St. Michael Protect Us',
+    intro: 'The Prayer to Saint Michael asks the Archangel to intercede for us in the struggle against evil.',
+    sections: [
+      {
+        heading: 'Prayer to Saint Michael the Archangel',
+        body: [
+          'Saint Michael the Archangel, defend us in battle. Be our protection against the wickedness and snares of the devil. May God rebuke him, we humbly pray; and do thou, O Prince of the heavenly host, by the power of God, cast into hell Satan and all the evil spirits who prowl through the world seeking the ruin of souls. Amen.',
+        ],
+      },
+    ],
+    sources: [{ label: 'Vatican News: Saint Michael Archangel', href: 'https://www.vaticannews.va/en/prayers/saint-michael-archangel.html' }],
+  },
+  'armor-of-god': {
+    eyebrow: 'Ephesians 6:10–18',
+    title: 'Armor of God',
+    intro: 'Saint Paul uses the image of armor to describe the spiritual gifts God gives Christians to stand firm in faith. The struggle is not against other people, but against evil; prayer accompanies every piece.',
+    sections: [
+      { heading: 'The belt of truth', body: ['Truth holds the armor together. Live honestly, seek what is true, and reject the lies that pull the heart away from God. (Ephesians 6:14)'] },
+      { heading: 'The breastplate of righteousness', body: ['A breastplate protects the heart. Righteousness means seeking to live justly and faithfully, with a conscience shaped by God’s way. (Ephesians 6:14)'] },
+      { heading: 'The shoes of the Gospel of peace', body: ['The Gospel gives readiness to move with peace. Be prepared to carry the good news and to meet others with the peace of Christ. (Ephesians 6:15)'] },
+      { heading: 'The shield of faith', body: ['Faith is a shield against discouragement and temptation. Trust in God helps believers withstand the “flaming arrows” that challenge hope. (Ephesians 6:16)'] },
+      { heading: 'The helmet of salvation', body: ['A helmet guards the head. The hope of salvation protects the mind and gives confidence in God’s saving love. (Ephesians 6:17)'] },
+      { heading: 'The sword of the Spirit', body: ['Paul identifies this sword as the word of God. Scripture helps believers recognize truth, respond faithfully, and keep close to God. (Ephesians 6:17)'] },
+      { heading: 'Pray at every opportunity', body: ['Paul closes by urging constant prayer, watchfulness, perseverance, and prayer for one another. Prayer is not another piece to pick up later; it sustains the whole life of faith. (Ephesians 6:18)'] },
+    ],
+    sources: [{ label: 'USCCB Bible: Ephesians 6', href: 'https://bible.usccb.org/bible/ephesians/6' }],
   },
 };
 
@@ -324,6 +448,7 @@ function ParishHome() {
             <a href="#welcome" data-testid="link-nav-welcome">Welcome</a>
             <a href="#worship" onClick={(event) => handleSectionAnchor(event, 'worship')} data-testid="link-nav-worship">Worship</a>
             <a href="#contact" onClick={(event) => handleSectionAnchor(event, 'contact')} data-testid="link-nav-contact">Contact</a>
+            {faithResourceTabs.map(({ slug, label }) => <Link href={`/info/${slug}`} key={slug}>{label}</Link>)}
           </div>
           <PageLink slug="visit" label="Plan a visit" className="nav-cta" id="link-nav-visit" />
           <button className="menu-toggle" type="button" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)} data-testid="button-mobile-menu">
@@ -334,6 +459,7 @@ function ParishHome() {
               <a href="#welcome" onClick={closeMenu}>Welcome</a>
               <a href="#worship" onClick={(event) => { handleSectionAnchor(event, 'worship'); closeMenu(); }}>Worship</a>
               <a href="#contact" onClick={(event) => { handleSectionAnchor(event, 'contact'); closeMenu(); }}>Contact</a>
+              {faithResourceTabs.map(({ slug, label }) => <Link href={`/info/${slug}`} onClick={closeMenu} key={slug}>{label}</Link>)}
               <Link href="/info/visit" onClick={closeMenu}>Plan a visit <ArrowRight size={14} /></Link>
             </div>
           )}
@@ -528,6 +654,8 @@ function ParishHome() {
 }
 
 function InfoPage({ slug }: { slug: string }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = () => setMenuOpen(false);
   const page = infoPages[slug];
   const externalAction = slug === 'newsletter'
     ? { href: flocknoteUrl, label: 'Open FlockNote' }
@@ -566,10 +694,22 @@ function InfoPage({ slug }: { slug: string }) {
           <div className="nav-links">
             <Link href="/#welcome">Welcome</Link>
             <Link href="/#worship">Worship</Link>
-            <Link href="/#pathways">Parish life</Link>
             <Link href="/#contact">Contact</Link>
+            {faithResourceTabs.map(({ slug: resourceSlug, label }) => <Link href={`/info/${resourceSlug}`} key={resourceSlug}>{label}</Link>)}
           </div>
           <Link className="nav-cta" href="/info/visit">Plan a visit</Link>
+          <button className="menu-toggle" type="button" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
+            {menuOpen ? <X size={23} /> : <Menu size={23} />}
+          </button>
+          {menuOpen && (
+            <div className="mobile-menu">
+              <Link href="/#welcome" onClick={closeMenu}>Welcome</Link>
+              <Link href="/#worship" onClick={closeMenu}>Worship</Link>
+              <Link href="/#contact" onClick={closeMenu}>Contact</Link>
+              {faithResourceTabs.map(({ slug: resourceSlug, label }) => <Link href={`/info/${resourceSlug}`} onClick={closeMenu} key={resourceSlug}>{label}</Link>)}
+              <Link href="/info/visit" onClick={closeMenu}>Plan a visit <ArrowRight size={14} /></Link>
+            </div>
+          )}
         </nav>
       </header>
 
@@ -589,6 +729,14 @@ function InfoPage({ slug }: { slug: string }) {
               </section>
             ))}
           </div>
+          {page.sources && (
+            <div className="info-sources">
+              <span>Source</span>
+              {page.sources.map((source) => (
+                <a href={source.href} target="_blank" rel="noopener noreferrer" key={source.href}>{source.label}<ArrowRight size={14} aria-hidden="true" /></a>
+              ))}
+            </div>
+          )}
           {slug === 'livestream' && (
             <section className="livestream-section" aria-labelledby="livestream-title">
               <div className="livestream-heading">
