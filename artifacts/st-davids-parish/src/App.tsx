@@ -31,6 +31,7 @@ const faithResourceTabs = [
   { slug: 'defending-your-faith', label: 'Defending Your Faith' },
   { slug: 'st-michael-protect-us', label: 'St. Michael Protect Us' },
   { slug: 'armor-of-god', label: 'Armor of God' },
+  { slug: 'church-bulletin', label: 'Church Bulletin' },
 ];
 
 const infoPages: Record<string, InfoPageContent> = {
@@ -252,6 +253,12 @@ const infoPages: Record<string, InfoPageContent> = {
       { heading: 'Pray at every opportunity', body: ['Paul closes by urging constant prayer, watchfulness, perseverance, and prayer for one another. Prayer is not another piece to pick up later; it sustains the whole life of faith. (Ephesians 6:18)'] },
     ],
     sources: [{ label: 'USCCB Bible: Ephesians 6', href: 'https://bible.usccb.org/bible/ephesians/6' }],
+  },
+  'church-bulletin': {
+    eyebrow: 'Parish news',
+    title: 'Church Bulletin',
+    intro: 'The Feast of the Holy Family bulletin for December 27, 2026. Open either page full size to read the details.',
+    sections: [],
   },
 };
 
@@ -736,6 +743,28 @@ function InfoPage({ slug }: { slug: string }) {
                 <a href={source.href} target="_blank" rel="noopener noreferrer" key={source.href}>{source.label}<ArrowRight size={14} aria-hidden="true" /></a>
               ))}
             </div>
+          )}
+          {slug === 'church-bulletin' && (
+            <section className="bulletin-gallery" aria-label="Church bulletin pages">
+              <figure className="bulletin-page">
+                <a href="/images/church-bulletin-page-1.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open bulletin page 1 full size">
+                  <img src="/images/church-bulletin-page-1.jpg" alt="Page 1 of the Saint David Roman Catholic Church bulletin for December 27, 2026, with the Mass schedule, rectory information, and parish notices." loading="lazy" decoding="async" />
+                </a>
+                <figcaption>
+                  <span>Page 1 · Feast of the Holy Family</span>
+                  <a href="/images/church-bulletin-page-1.jpg" target="_blank" rel="noopener noreferrer">Open full size <ArrowRight size={14} aria-hidden="true" /></a>
+                </figcaption>
+              </figure>
+              <figure className="bulletin-page">
+                <a href="/images/church-bulletin-page-2.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open bulletin page 2 full size">
+                  <img src="/images/church-bulletin-page-2.jpg" alt="Page 2 of the Saint David Roman Catholic Church bulletin, featuring a parish reflection, holiday Mass schedule, and the Prayer to Saint Michael." loading="lazy" decoding="async" />
+                </a>
+                <figcaption>
+                  <span>Page 2 · Parish reflection and holiday schedule</span>
+                  <a href="/images/church-bulletin-page-2.jpg" target="_blank" rel="noopener noreferrer">Open full size <ArrowRight size={14} aria-hidden="true" /></a>
+                </figcaption>
+              </figure>
+            </section>
           )}
           {slug === 'livestream' && (
             <section className="livestream-section" aria-labelledby="livestream-title">
