@@ -32,6 +32,7 @@ const faithResourceTabs = [
   { slug: 'st-michael-protect-us', label: 'St. Michael Protect Us' },
   { slug: 'armor-of-god', label: 'Armor of God' },
   { slug: 'church-bulletin', label: 'Church Bulletin' },
+  { slug: 'ministerial-staff', label: 'Ministerial Staff' },
 ];
 
 const infoPages: Record<string, InfoPageContent> = {
@@ -259,6 +260,44 @@ const infoPages: Record<string, InfoPageContent> = {
     title: 'Church Bulletin',
     intro: 'The Feast of the Holy Family bulletin for December 27, 2026. Open either page full size to read the details.',
     sections: [],
+  },
+  'ministerial-staff': {
+    eyebrow: 'Meet the parish team',
+    title: 'Ministerial Staff',
+    intro: 'Saint David’s clergy, religious, and parish staff, listed in the parish bulletin.',
+    sections: [
+      {
+        heading: 'Clergy & Deacons',
+        body: [
+          'Rev. Alexander W. Pancoast — Parochial Administrator',
+          'Rev. Richard P. Connors — Retired Pastor',
+          'Rev. Msgr. Richard T. Bolger — Pastor Emeritus',
+          'Rev. Msgr. Paul M. Kennedy — In-Residence',
+          'Deacon Kris VanHees',
+          'Deacon William Eliason — Retired',
+        ],
+      },
+      {
+        heading: 'Religious & Education',
+        body: [
+          'Sr. Margaret Langer, IHM — Convent Superior',
+          'Kimberly O’Doherty — Queen of Angels School President',
+          'Beatrice Allen — Queen of Angels School Principal',
+          'Sr. Kathleen Fitzpatrick, IHM — Director of Religious Education',
+          'Sr. Mary St. Mark, IHM — Parish Ministry',
+          'Jennifer Marchesano, O.L.C. — Our Lady of Confidence Day School Principal',
+        ],
+      },
+      {
+        heading: 'Parish Staff',
+        body: [
+          'Kathleen Piselli — Choir Director',
+          'Barbara Aughtmon — Parish Organist',
+          'Maureen Mahon — Pastoral Associate',
+          'Emily Leszczynski — Communication Associate',
+        ],
+      },
+    ],
   },
 };
 
